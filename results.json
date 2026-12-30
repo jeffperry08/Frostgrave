@@ -1,0 +1,393 @@
+{
+  "title": "Frostgrave campaign",
+  "updated": 1798610590,
+  "warbands": [
+    {
+      "name": "Alucard's warband",
+      "school": "Chronomancer",
+      "level": 0,
+      "games": 1,
+      "won": 1,
+      "lost": 0,
+      "drawn": 0,
+      "treasure": 5,
+      "kills": 13,
+      "downed": 3,
+      "members": [
+        {
+          "name": "Alucard",
+          "type": "Wizard",
+          "gone": false,
+          "kills": 2,
+          "damage": 23,
+          "tried": 6,
+          "cast": 5,
+          "treasure": 1,
+          "downed": 0
+        },
+        {
+          "name": "Larisil",
+          "type": "Apprentice",
+          "gone": false,
+          "kills": 2,
+          "damage": 27,
+          "tried": 8,
+          "cast": 6,
+          "treasure": 0,
+          "downed": 0
+        },
+        {
+          "name": "Arrow",
+          "type": "Archer",
+          "gone": false,
+          "kills": 1,
+          "damage": 16,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 0
+        },
+        {
+          "name": "2nd Shield",
+          "type": "Infantryman",
+          "gone": false,
+          "kills": 1,
+          "damage": 8,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Plague Doc",
+          "type": "Apothecary",
+          "gone": false,
+          "kills": 1,
+          "damage": 11,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 1,
+          "downed": 0
+        },
+        {
+          "name": "Backup SHield",
+          "type": "Infantryman",
+          "gone": false,
+          "kills": 1,
+          "damage": 8,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Batter",
+          "type": "Thug",
+          "gone": false,
+          "kills": 2,
+          "damage": 24,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 1,
+          "downed": 0
+        },
+        {
+          "name": "Brusier",
+          "type": "Thug",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 1,
+          "downed": 0
+        },
+        {
+          "name": "Beater",
+          "type": "Thug",
+          "gone": false,
+          "kills": 1,
+          "damage": 10,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 1,
+          "downed": 0
+        },
+        {
+          "name": "Shield Man",
+          "type": "Infantryman",
+          "gone": true,
+          "kills": 2,
+          "damage": 24,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        }
+      ]
+    },
+    {
+      "name": "Viryon's warband",
+      "school": "Sigilist",
+      "level": 1,
+      "games": 1,
+      "won": 0,
+      "lost": 1,
+      "drawn": 0,
+      "treasure": 0,
+      "kills": 4,
+      "downed": 10,
+      "members": [
+        {
+          "name": "Viryon",
+          "type": "Wizard",
+          "gone": false,
+          "kills": 1,
+          "damage": 15,
+          "tried": 10,
+          "cast": 4,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Etrien",
+          "type": "Apprentice",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 5,
+          "cast": 3,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Thug Damian",
+          "type": "Thug",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Infantry Bart",
+          "type": "Infantryman",
+          "gone": false,
+          "kills": 1,
+          "damage": 28,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Archer Ollie",
+          "type": "Archer",
+          "gone": false,
+          "kills": 0,
+          "damage": 9,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Archer Robin",
+          "type": "Archer",
+          "gone": false,
+          "kills": 1,
+          "damage": 10,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Crossbow Jay",
+          "type": "Crossbowman",
+          "gone": false,
+          "kills": 1,
+          "damage": 12,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "War Hound Ace",
+          "type": "War Hound",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Thief",
+          "type": "Thief",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 0
+        },
+        {
+          "name": "Thief 2",
+          "type": "Thief",
+          "gone": false,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 0
+        },
+        {
+          "name": "Thief Sam",
+          "type": "Thief",
+          "gone": true,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        },
+        {
+          "name": "Thief Nick",
+          "type": "Thief",
+          "gone": true,
+          "kills": 0,
+          "damage": 0,
+          "tried": 0,
+          "cast": 0,
+          "treasure": 0,
+          "downed": 1
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "when": 1798609708,
+      "scenario": null,
+      "sides": [
+        {
+          "warband": 0,
+          "name": "Alucard's warband",
+          "treasure": 5,
+          "xp": 300,
+          "fallen": [
+            "Shield Man",
+            "2nd Shield",
+            "Backup SHield"
+          ],
+          "result": "won"
+        },
+        {
+          "warband": 1,
+          "name": "Viryon's warband",
+          "treasure": 0,
+          "xp": 150,
+          "fallen": [
+            "Viryon",
+            "Etrien",
+            "Thug Damian",
+            "Infantry Bart",
+            "Thief Nick",
+            "Thief Sam",
+            "Archer Ollie",
+            "Archer Robin",
+            "Crossbow Jay",
+            "War Hound Ace"
+          ],
+          "result": "lost"
+        }
+      ]
+    }
+  ],
+  "duels": [
+    {
+      "a": 0,
+      "b": 1,
+      "wonA": 1,
+      "wonB": 0,
+      "drawn": 0,
+      "byA": [
+        {
+          "by": "2nd Shield",
+          "who": "Thief Sam",
+          "n": 1
+        },
+        {
+          "by": "Alucard",
+          "who": "Archer Ollie",
+          "n": 1
+        },
+        {
+          "by": "Alucard",
+          "who": "Infantry Bart",
+          "n": 1
+        },
+        {
+          "by": "Arrow",
+          "who": "Archer Robin",
+          "n": 1
+        },
+        {
+          "by": "Batter",
+          "who": "Crossbow Jay",
+          "n": 1
+        },
+        {
+          "by": "Batter",
+          "who": "Etrien",
+          "n": 1
+        },
+        {
+          "by": "Larisil",
+          "who": "Thief Nick",
+          "n": 1
+        },
+        {
+          "by": "Larisil",
+          "who": "Viryon",
+          "n": 1
+        },
+        {
+          "by": "Plague Doc",
+          "who": "Thug Damian",
+          "n": 1
+        },
+        {
+          "by": "Shield Man",
+          "who": "War Hound Ace",
+          "n": 1
+        }
+      ],
+      "byB": [
+        {
+          "by": "Archer Robin",
+          "who": "Shield Man",
+          "n": 1
+        },
+        {
+          "by": "Crossbow Jay",
+          "who": "Backup SHield",
+          "n": 1
+        },
+        {
+          "by": "Viryon",
+          "who": "2nd Shield",
+          "n": 1
+        }
+      ]
+    }
+  ]
+}

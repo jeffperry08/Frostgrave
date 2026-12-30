@@ -23,9 +23,13 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 v
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible, .scroll:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
-header { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; padding: 28px 0 14px; border-bottom: 1px solid var(--line); }
+header { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; padding: 28px 0 10px; }
 header strong { font: 600 22px/1.2 var(--display); overflow-wrap: anywhere; }
 header strong a { text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 28px; border-bottom: 1px solid var(--line); }
+nav a { padding: 12px 0 10px; border-bottom: 3px solid transparent; color: var(--soft); text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); border-color: var(--a); }
 header span { color: var(--soft); font-size: 14px; }
 h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: clamp(32px, 6vw, 52px); }
@@ -51,7 +55,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 th, td { padding: 10px 14px; text-align: right; white-space: nowrap; }
 th { font-weight: 600; font-size: 13px; color: var(--soft); border-bottom: 1px solid var(--line); }
 tr + tr td { border-top: 1px solid var(--line); }
-th:first-child, td:first-child { text-align: left; }
+th:first-child, td:first-child, .place th:nth-child(2), .place td:nth-child(2) { text-align: left; }
 td small { display: block; color: var(--soft); font-size: 13px; }
 td b { font: 600 18px/1.25 var(--display); }
 .gone { color: var(--soft); }
@@ -73,6 +77,17 @@ dl { margin: 0; } dt { font-weight: 600; } dd { margin: 0 0 10px; color: var(--s
 .facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 0; }
 .facts dt { font-weight: 400; font-size: 13px; color: var(--soft); } .facts dd { color: var(--ink); margin: 0; font: 600 28px/1.2 var(--display); font-variant-numeric: lining-nums; }
 .top { padding-top: 40px; }
+/* one warband on the Warbands page */
+.band { background: var(--sheet); border: 1px solid var(--line); padding: 22px 24px 24px; margin-top: 24px; }
+.band h2 { margin: 0; font-size: 30px; }
+.band .facts { margin: 16px 0 18px; }
+.band .facts dd { font-size: 24px; }
+.band p:last-child { margin: 0; }
+.best { list-style: none; margin: 0 0 16px; padding: 0; }
+.best li { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.best li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.best small { display: block; color: var(--soft); font-size: 13px; }
+.best b { font: 600 22px/1.2 var(--display); font-variant-numeric: lining-nums tabular-nums; }
 @media (max-width: 620px) {
   .score { grid-template-columns: 1fr 1fr; gap: 6px 20px; padding-top: 28px; align-items: start; }
   .score .tally { grid-row: 1; grid-column: 1 / -1; text-align: center; font-size: 88px; }
@@ -85,6 +100,7 @@ dl { margin: 0; } dt { font-weight: 600; } dd { margin: 0 0 10px; color: var(--s
 <body>
 <div class="wrap">
   <header><strong><a href="#" id="title">Frostgrave campaign</a></strong><span id="updated"></span></header>
+  <nav id="nav" aria-label="Pages"></nav>
   <main id="main"><p class="soft top">Loading the results.</p></main>
 </div>
 <script>
@@ -101,7 +117,7 @@ function h(tag, props, ...kids) {
 const many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
 const day = s => new Date(s * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const link = (i, text) => h('a', { href: '#warband-' + (i + 1) }, text || D.warbands[i].name);
-const table = (label, heads, rows) => h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': label },
+const table = (label, heads, rows) => h('div', { class: heads[0] === 'Place' ? 'scroll place' : 'scroll', tabindex: 0, role: 'region', 'aria-label': label },
   h('table', null, h('thead', null, h('tr', null, heads.map(x => h('th', { scope: 'col' }, x)))), h('tbody', null, rows)));
 const row = (cells, cls) => h('tr', { class: cls }, cells.map(c => h('td', null, c)));
 
@@ -123,17 +139,52 @@ function blows(who, list, cls) {
     h('dl', null, [...by].sort((x, y) => sum(y[1]) - sum(x[1])).map(([name, l]) => [h('dt', null, name), h('dd', null, l.map(b => b.who + (b.n > 1 ? ' ×' + b.n : '')).join(', '))])));
 }
 
+// what a member can be best at: heading, the number
+const FEATS = [['Most kills', m => m.kills], ['Most damage', m => m.damage], ['Most spells cast', m => m.cast], ['Most treasure carried off', m => m.treasure]];
+const best = (of, n) => of.filter(x => n(x.m) > 0).sort((x, y) => n(y.m) - n(x.m));
+const everyone = () => D.warbands.flatMap((w, i) => w.members.map(m => ({ m, i })));
+const fact = (k, v) => h('div', null, h('dt', null, k), h('dd', null, v));
+const facts = w => h('dl', { class: 'facts' }, fact('Level', w.level), fact('Games', w.games), fact('Won', w.won), fact('Lost', w.lost), fact('Drawn', w.drawn), fact('Treasure', w.treasure), fact('Kills', w.kills), fact('Knocked out', w.downed));
+
+function leaders() {
+  const all = everyone(), l = FEATS.map(([name, n]) => [name, n, best(all, n).slice(0, 5)]).filter(x => x[2].length);
+  return l.length ? [h('h2', null, 'Campaign leaders'), h('div', { class: 'two' }, l.map(([name, n, top]) => h('div', null, h('h3', null, name),
+    h('ol', { class: 'best' }, top.map(({ m, i }) => h('li', null, h('span', null, m.name, h('small', null, link(i))), h('b', null, n(m))))))))] : [];
+}
+
+// a duel as one warband sees it
+const seen = i => D.duels.filter(d => d.a === i || d.b === i).map(d => d.a === i ? { other: d.b, won: d.wonA, lost: d.wonB, drawn: d.drawn, by: d.byA, to: d.byB } : { other: d.a, won: d.wonB, lost: d.wonA, drawn: d.drawn, by: d.byB, to: d.byA });
+
+function warbands() {
+  if (!D.warbands.length) return [h('div', { class: 'top' }, h('h1', null, 'Warbands'), h('p', { class: 'soft' }, 'No finished games yet.'))];
+  return [h('div', { class: 'top' }, h('h1', null, 'Warbands')), D.warbands.map((w, i) => {
+    const top = FEATS.map(([name, n]) => [name, n, best(w.members.map(m => ({ m })), n).filter((x, _, l) => n(x.m) === n(l[0].m))]).filter(x => x[2].length);
+    return h('section', { class: 'band' }, h('h2', null, link(i)), h('p', { class: 'soft' }, w.school), facts(w),
+      top.length > 0 && h('ul', { class: 'best' }, top.map(([name, n, tied]) => h('li', null, h('span', null, tied.map(x => x.m.name).join(', '), h('small', null, name + (tied.length > 1 ? ', tied' : ''))), h('b', null, n(tied[0].m))))),
+      h('p', null, link(i, 'Every member and game')));
+  })].flat();
+}
+
+function games() {
+  const out = [h('div', { class: 'top' }, h('h1', { style: 'margin-bottom:24px' }, 'Games'))];
+  out.push(D.games.length ? gameList(D.games) : h('p', { class: 'soft' }, 'No finished games yet.'));
+  const fights = D.duels.filter(d => d.byA.length + d.byB.length > 0);
+  if (fights.length) out.push(h('h2', null, 'Who took out whom'));
+  for (const d of fights) out.push(h('div', { class: 'two' }, blows(D.warbands[d.a].name, d.byA), blows(D.warbands[d.b].name, d.byB)));
+  return out;
+}
+
 function home() {
   const out = [], duel = D.duels.filter(d => d.wonA + d.wonB + d.drawn > 0).sort((x, y) => (y.wonA + y.wonB + y.drawn) - (x.wonA + x.wonB + x.drawn))[0];
   if (duel) {
     const run = D.games.filter(g => [duel.a, duel.b].every(w => g.sides.some(s => s.warband === w && s.treasure != null))).reverse();
-    const best = (g, w) => g.sides.find(s => s.warband === w).treasure;
+    const took = (g, w) => g.sides.find(s => s.warband === w).treasure;
     out.push(h('section', { class: 'score', 'aria-label': 'The score' },
       h('h1', { class: 'a' }, link(duel.a)),
       h('div', { class: 'tally' }, h('span', { class: 'a' }, duel.wonA), h('i', null, '–'), h('span', { class: 'b' }, duel.wonB)),
       h('h1', { class: 'b' }, link(duel.b))));
     out.push(h('div', { class: 'run', role: 'img', 'aria-label': 'Games in order, each in the colour of its winner' }, run.map(g => {
-      const x = best(g, duel.a), y = best(g, duel.b);
+      const x = took(g, duel.a), y = took(g, duel.b);
       return h('span', { class: x > y ? 'wa' : x < y ? 'wb' : null, title: day(g.when) + ': ' + x + '–' + y });
     })));
     out.push(h('p', { class: 'soft' }, many(run.length, 'game') + ' against each other, oldest first' + (duel.drawn ? ', ' + duel.drawn + ' drawn' : '') + '. The most treasure wins.'));
@@ -141,22 +192,22 @@ function home() {
 
   if (!D.warbands.length) { out.push(h('p', { class: 'soft top' }, 'No finished games yet.')); return out; }
   out.push(h('h2', null, 'Standings'));
-  out.push(table('Standings', ['Warband', 'Level', 'Games', 'Won', 'Lost', 'Drawn', 'Treasure', 'Kills', 'Knocked out'],
-    D.warbands.map((w, i) => row([[h('b', null, link(i)), h('small', null, w.school)], w.level, w.games, w.won, w.lost, w.drawn, w.treasure, w.kills, w.downed]))));
-  if (D.games.length) out.push(h('h2', null, 'Games'), gameList(D.games));
-  const fights = D.duels.filter(d => d.byA.length + d.byB.length > 0);
-  if (fights.length) out.push(h('h2', null, 'Who took out whom'));
-  for (const d of fights) out.push(h('div', { class: 'two' }, blows(D.warbands[d.a].name, d.byA, duel === d ? 'a' : null), blows(D.warbands[d.b].name, d.byB, duel === d ? 'b' : null)));
+  out.push(table('Standings', ['Place', 'Warband', 'Level', 'Games', 'Won', 'Lost', 'Drawn', 'Treasure', 'Kills', 'Knocked out'],
+    D.warbands.map((w, i) => row([i + 1, [h('b', null, link(i)), h('small', null, w.school)], w.level, w.games, w.won, w.lost, w.drawn, w.treasure, w.kills, w.downed]))));
+  out.push(h('p', { class: 'soft', style: 'margin-top:10px' }, 'In order of games won, then level, then treasure.'), leaders());
+  if (D.games.length) out.push(h('h2', null, 'Latest game'), gameList(D.games.slice(0, 1)), D.games.length > 1 && h('p', { style: 'margin-top:14px' }, h('a', { href: '#games' }, 'All ' + D.games.length + ' games')));
   return out;
 }
 
 function warband(i) {
-  const w = D.warbands[i], fact = (k, v) => h('div', null, h('dt', null, k), h('dd', null, v));
+  const w = D.warbands[i], rivals = seen(i);
   const games = D.games.filter(g => g.sides.some(s => s.warband === i));
-  const out = [h('div', { class: 'top' }, h('p', null, h('a', { href: '#' }, 'All warbands')), h('h1', null, w.name), h('p', { class: 'soft' }, w.school)),
-    h('dl', { class: 'facts' }, fact('Level', w.level), fact('Games', w.games), fact('Won', w.won), fact('Lost', w.lost), fact('Drawn', w.drawn), fact('Treasure', w.treasure), fact('Kills', w.kills))];
+  const out = [h('div', { class: 'top' }, h('p', null, h('a', { href: '#warbands' }, 'All warbands')), h('h1', null, w.name), h('p', { class: 'soft' }, w.school)), facts(w)];
   if (w.members.length) out.push(h('h2', null, 'Members'), table('Members', ['Name', 'Kills', 'Damage', 'Spells cast', 'Treasure', 'Knocked out'],
     w.members.map(m => row([[h('b', null, m.name), h('small', null, (m.type || '') + (m.gone ? (m.type ? ', ' : '') + 'no longer with them' : ''))], m.kills, m.damage, m.tried ? m.cast + ' of ' + m.tried : '–', m.treasure, m.downed], m.gone ? 'gone' : null))));
+  const met = rivals.filter(r => r.won + r.lost + r.drawn > 0);
+  if (met.length) out.push(h('h2', null, 'Against each warband'), table('Against each warband', ['Warband', 'Won', 'Lost', 'Drawn'], met.map(r => row([h('b', null, link(r.other)), r.won, r.lost, r.drawn]))));
+  for (const r of rivals.filter(r => r.by.length + r.to.length > 0)) out.push(h('h2', null, 'Blows traded with ' + D.warbands[r.other].name), h('div', { class: 'two' }, blows(w.name, r.by), blows(D.warbands[r.other].name, r.to)));
   if (games.length) out.push(h('h2', null, 'Games'), gameList(games));
   return out;
 }
@@ -164,8 +215,10 @@ function warband(i) {
 function show(moved) {
   if (!D) return;
   const m = /^#warband-(\d+)$/.exec(location.hash), i = m ? m[1] - 1 : -1, there = D.warbands[i];
-  document.title = (there ? there.name + ' - ' : '') + D.title;
-  main.replaceChildren(...(there ? warband(i) : home()).filter(Boolean));
+  const at = there ? 'warbands' : location.hash === '#warbands' ? 'warbands' : location.hash === '#games' ? 'games' : '';
+  document.title = (there ? there.name + ' - ' : at === 'warbands' ? 'Warbands - ' : at === 'games' ? 'Games - ' : '') + D.title;
+  document.getElementById('nav').replaceChildren(...[['', 'Standings'], ['warbands', 'Warbands'], ['games', 'Games']].map(([to, name]) => h('a', { href: '#' + to, 'aria-current': at !== to ? null : there ? 'true' : 'page' }, name)));
+  main.replaceChildren(...(there ? warband(i) : at === 'warbands' ? warbands() : at === 'games' ? games() : home()).flat(9).filter(Boolean));
   if (moved) scrollTo(0, 0);
 }
 addEventListener('hashchange', () => show(true));

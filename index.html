@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Frostgrave Table">
+<meta name="robots" content="noindex">
+<title>Frostgrave campaign</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: #e6edf0; --sheet: #f6f9fa; --ink: #16252d; --soft: #4f646f; --line: #b9c8cf;
+  --a: #1d6275; --b: #96432a; --none: #75868e;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #101a20; --sheet: #17242b; --ink: #e4edf0; --soft: #9bb0b9; --line: #324650; --a: #7cc3d6; --b: #e59a7b; --none: #84979f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 var(--text); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, .scroll:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+header { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; padding: 28px 0 14px; border-bottom: 1px solid var(--line); }
+header strong { font: 600 22px/1.2 var(--display); overflow-wrap: anywhere; }
+header strong a { text-decoration: none; }
+header span { color: var(--soft); font-size: 14px; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(32px, 6vw, 52px); }
+h2 { font-size: 26px; margin: 52px 0 14px; }
+p { margin: 0 0 12px; max-width: 65ch; }
+.soft { color: var(--soft); }
+.a { color: var(--a); } .b { color: var(--b); }
+
+/* the score between two warbands */
+.score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px 32px; align-items: center; padding: 48px 0 8px; }
+.score > :last-child { text-align: right; }
+.score h1 { font-size: clamp(22px, 4.4vw, 40px); }
+.score h1 a { text-decoration: none; }
+.score .tally { font: 600 clamp(54px, 13vw, 124px)/1 var(--display); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.score .tally i { font-style: normal; color: var(--line); padding: 0 .12em; }
+/* every game in order, each in the winner's colour */
+.run { display: flex; gap: 4px; margin: 20px 0 10px; }
+.run span { flex: 1; height: 12px; max-width: 72px; background: var(--none); }
+.run .wa { background: var(--a); } .run .wb { background: var(--b); }
+
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 14px; text-align: right; white-space: nowrap; }
+th { font-weight: 600; font-size: 13px; color: var(--soft); border-bottom: 1px solid var(--line); }
+tr + tr td { border-top: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+td small { display: block; color: var(--soft); font-size: 13px; }
+td b { font: 600 18px/1.25 var(--display); }
+.gone { color: var(--soft); }
+
+.games { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.games li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.games time { color: var(--soft); font-size: 14px; }
+.games em { display: block; font-style: normal; color: var(--ink); }
+.side { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; }
+.side + .side { margin-top: 6px; }
+.side span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.side .won { font-weight: 700; }
+.side small { display: block; color: var(--soft); font-size: 13px; font-weight: 400; }
+.side > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 40px; }
+.two h3 { font: 600 19px/1.3 var(--display); margin: 0 0 8px; overflow-wrap: anywhere; }
+dl { margin: 0; } dt { font-weight: 600; } dd { margin: 0 0 10px; color: var(--soft); }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 0; }
+.facts dt { font-weight: 400; font-size: 13px; color: var(--soft); } .facts dd { color: var(--ink); margin: 0; font: 600 28px/1.2 var(--display); font-variant-numeric: lining-nums; }
+.top { padding-top: 40px; }
+@media (max-width: 620px) {
+  .score { grid-template-columns: 1fr 1fr; gap: 6px 20px; padding-top: 28px; align-items: start; }
+  .score .tally { grid-row: 1; grid-column: 1 / -1; text-align: center; font-size: 88px; }
+  .games li { grid-template-columns: 1fr; }
+  .games em { display: inline; margin-left: 8px; }
+  th, td { padding: 9px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><strong><a href="#" id="title">Frostgrave campaign</a></strong><span id="updated"></span></header>
+  <main id="main"><p class="soft top">Loading the results.</p></main>
+</div>
+<script>
+'use strict';
+// Everything is put on the page as text, never as HTML: names are typed by players.
+const main = document.getElementById('main');
+let D;
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) if (v != null) k === 'class' ? e.className = v : e.setAttribute(k, v);
+  for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+const many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+const day = s => new Date(s * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const link = (i, text) => h('a', { href: '#warband-' + (i + 1) }, text || D.warbands[i].name);
+const table = (label, heads, rows) => h('div', { class: 'scroll', tabindex: 0, role: 'region', 'aria-label': label },
+  h('table', null, h('thead', null, h('tr', null, heads.map(x => h('th', { scope: 'col' }, x)))), h('tbody', null, rows)));
+const row = (cells, cls) => h('tr', { class: cls }, cells.map(c => h('td', null, c)));
+
+function gameList(games) {
+  return h('ul', { class: 'games' }, games.map(g => h('li', null,
+    h('div', null, h('time', { datetime: new Date(g.when * 1000).toISOString() }, day(g.when)), g.scenario && h('em', null, g.scenario)),
+    h('div', null, g.sides.map(s => h('div', { class: 'side' },
+      h('span', { class: s.result === 'won' ? 'won' : null }, s.warband == null ? s.name : link(s.warband, s.name), s.result === 'won' ? ' won' : s.result === 'drew' ? ' drew' : '',
+        s.fallen && s.fallen.length > 0 && h('small', null, 'Fell: ' + s.fallen.join(', '))),
+      h('span', null, s.treasure == null ? h('span', { class: 'soft' }, 'not known') : many(s.treasure, 'treasure'))))))));
+}
+
+function blows(who, list, cls) {
+  if (!list.length) return null;
+  const by = new Map();
+  for (const b of list) by.set(b.by, (by.get(b.by) || []).concat(b));
+  const sum = l => l.reduce((n, b) => n + b.n, 0);
+  return h('div', null, h('h3', { class: cls }, who + ' took out ' + sum(list)),
+    h('dl', null, [...by].sort((x, y) => sum(y[1]) - sum(x[1])).map(([name, l]) => [h('dt', null, name), h('dd', null, l.map(b => b.who + (b.n > 1 ? ' ×' + b.n : '')).join(', '))])));
+}
+
+function home() {
+  const out = [], duel = D.duels.filter(d => d.wonA + d.wonB + d.drawn > 0).sort((x, y) => (y.wonA + y.wonB + y.drawn) - (x.wonA + x.wonB + x.drawn))[0];
+  if (duel) {
+    const run = D.games.filter(g => [duel.a, duel.b].every(w => g.sides.some(s => s.warband === w && s.treasure != null))).reverse();
+    const best = (g, w) => g.sides.find(s => s.warband === w).treasure;
+    out.push(h('section', { class: 'score', 'aria-label': 'The score' },
+      h('h1', { class: 'a' }, link(duel.a)),
+      h('div', { class: 'tally' }, h('span', { class: 'a' }, duel.wonA), h('i', null, '–'), h('span', { class: 'b' }, duel.wonB)),
+      h('h1', { class: 'b' }, link(duel.b))));
+    out.push(h('div', { class: 'run', role: 'img', 'aria-label': 'Games in order, each in the colour of its winner' }, run.map(g => {
+      const x = best(g, duel.a), y = best(g, duel.b);
+      return h('span', { class: x > y ? 'wa' : x < y ? 'wb' : null, title: day(g.when) + ': ' + x + '–' + y });
+    })));
+    out.push(h('p', { class: 'soft' }, many(run.length, 'game') + ' against each other, oldest first' + (duel.drawn ? ', ' + duel.drawn + ' drawn' : '') + '. The most treasure wins.'));
+  } else out.push(h('div', { class: 'top' }, h('h1', null, D.title)));
+
+  if (!D.warbands.length) { out.push(h('p', { class: 'soft top' }, 'No finished games yet.')); return out; }
+  out.push(h('h2', null, 'Standings'));
+  out.push(table('Standings', ['Warband', 'Level', 'Games', 'Won', 'Lost', 'Drawn', 'Treasure', 'Kills', 'Knocked out'],
+    D.warbands.map((w, i) => row([[h('b', null, link(i)), h('small', null, w.school)], w.level, w.games, w.won, w.lost, w.drawn, w.treasure, w.kills, w.downed]))));
+  if (D.games.length) out.push(h('h2', null, 'Games'), gameList(D.games));
+  const fights = D.duels.filter(d => d.byA.length + d.byB.length > 0);
+  if (fights.length) out.push(h('h2', null, 'Who took out whom'));
+  for (const d of fights) out.push(h('div', { class: 'two' }, blows(D.warbands[d.a].name, d.byA, duel === d ? 'a' : null), blows(D.warbands[d.b].name, d.byB, duel === d ? 'b' : null)));
+  return out;
+}
+
+function warband(i) {
+  const w = D.warbands[i], fact = (k, v) => h('div', null, h('dt', null, k), h('dd', null, v));
+  const games = D.games.filter(g => g.sides.some(s => s.warband === i));
+  const out = [h('div', { class: 'top' }, h('p', null, h('a', { href: '#' }, 'All warbands')), h('h1', null, w.name), h('p', { class: 'soft' }, w.school)),
+    h('dl', { class: 'facts' }, fact('Level', w.level), fact('Games', w.games), fact('Won', w.won), fact('Lost', w.lost), fact('Drawn', w.drawn), fact('Treasure', w.treasure), fact('Kills', w.kills))];
+  if (w.members.length) out.push(h('h2', null, 'Members'), table('Members', ['Name', 'Kills', 'Damage', 'Spells cast', 'Treasure', 'Knocked out'],
+    w.members.map(m => row([[h('b', null, m.name), h('small', null, (m.type || '') + (m.gone ? (m.type ? ', ' : '') + 'no longer with them' : ''))], m.kills, m.damage, m.tried ? m.cast + ' of ' + m.tried : '–', m.treasure, m.downed], m.gone ? 'gone' : null))));
+  if (games.length) out.push(h('h2', null, 'Games'), gameList(games));
+  return out;
+}
+
+function show(moved) {
+  if (!D) return;
+  const m = /^#warband-(\d+)$/.exec(location.hash), i = m ? m[1] - 1 : -1, there = D.warbands[i];
+  document.title = (there ? there.name + ' - ' : '') + D.title;
+  main.replaceChildren(...(there ? warband(i) : home()).filter(Boolean));
+  if (moved) scrollTo(0, 0);
+}
+addEventListener('hashchange', () => show(true));
+fetch('results.json?' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  D = d;
+  document.getElementById('title').textContent = d.title;
+  document.getElementById('updated').textContent = 'Updated ' + day(d.updated);
+  show();
+}).catch(() => main.replaceChildren(h('p', { class: 'top' }, 'The results couldn\u2019t be loaded. If the site was only just published, try again in a few minutes.')));
+</script>
+</body>
+</html>
